@@ -1,0 +1,12 @@
+.shot {
+  inline-size: 100%;
+  transform-origin: 50% 50%;
+}
+
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 48%);
+}

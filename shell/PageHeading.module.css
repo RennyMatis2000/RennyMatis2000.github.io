@@ -1,0 +1,16 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-2);
+  align-items: center;
+}
+
+.owner {
+  margin: 0;
+  padding-inline-start: var(--space-2);
+  border-inline-start: 1px solid var(--sys-rule);
+  color: var(--sys-text-muted);
+  font-family: var(--font-heading-stack);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}

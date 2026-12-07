@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+
+  --ref-white: white;
+  --ref-ink: #15171c;
+  --ref-night: #12161f;
+  --ref-dusk: #191e2a;
+  --ref-slate: #202632;
+  --ref-steel: #2f3644;
+  --ref-shadow: rgb(0 0 0 / 30%);
+  --ref-moon: #e7e9ef;
+  --ref-mist: #c0c6d2;
+  --sys-surface: var(--ref-night);
+  --sys-surface-raised: var(--ref-slate);
+  --sys-shadow-raised: 0 18px 40px var(--ref-shadow);
+  --sys-text: var(--ref-moon);
+  --sys-text-muted: var(--ref-mist);
+  --sys-rule: var(--ref-steel);
+  --sys-focus: var(--ref-moon);
+  --sys-panel: var(--ref-dusk);
+  --font-text-stack: var(--font-text), system-ui, sans-serif;
+  --font-heading-stack: var(--font-heading), georgia, serif;
+  --type-small: 0.875rem;
+  --type-body: 1rem;
+  --type-lead: 1.25rem;
+  --type-title: 2.25rem;
+  --type-display: 3.75rem;
+  --line-body: 1.55;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --radius-card: 14px;
+  --target-min: 44px;
+  --focus-ring: 2px;
+  --prose-width: 62ch;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --panel-width: clamp(20rem, 25vw, 26rem);
+  --rail-width: 4rem;
+  --bar-block: 3.75rem;
+  --gutter: clamp(16px, 4.5vw, 32px);
+}

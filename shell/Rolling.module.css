@@ -1,0 +1,17 @@
+.roll {
+  display: grid;
+  overflow: clip;
+}
+
+.item {
+  grid-area: 1 / 1;
+  transform: translateY(
+    calc(
+      (
+          mod(var(--roll-layer) - var(--roll-position, 0) + var(--roll-count) / 2, var(--roll-count)) -
+            var(--roll-count) / 2
+        ) *
+        100%
+    )
+  );
+}

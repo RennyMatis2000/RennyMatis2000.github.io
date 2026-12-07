@@ -1,0 +1,6 @@
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  font-weight: 600;
+}

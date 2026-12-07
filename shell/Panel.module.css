@@ -1,0 +1,253 @@
+.panel {
+  padding: var(--space-3) var(--gutter) var(--space-4);
+  border-block-end: 1px solid var(--sys-rule);
+  background: var(--sys-panel);
+  color: var(--sys-text);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.bar {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.menu-button,
+.collapse,
+.rail-name {
+  display: none;
+}
+
+.foot {
+  display: contents;
+}
+
+:root[class~="js"] .panel {
+  padding-block-start: calc(var(--bar-block) + var(--space-3));
+}
+
+:root[class~="js"] .bar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  block-size: var(--bar-block);
+  padding-inline: var(--gutter);
+  border-block-end: 1px solid var(--sys-rule);
+  background: var(--sys-panel);
+}
+
+:root[class~="js"] .name {
+  font-size: 1.25rem;
+}
+
+:root[class~="js"] .menu-button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--sys-rule);
+  border-radius: 999px;
+  background: var(--sys-surface);
+  color: var(--sys-text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:root[class~="js"] .sheet {
+  position: fixed;
+  z-index: 19;
+  inset: var(--bar-block) 0 auto;
+  padding: var(--space-2) var(--gutter) var(--space-4);
+  border-block-end: 1px solid var(--sys-rule);
+  background: var(--sys-panel);
+  box-shadow: var(--sys-shadow-raised);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+}
+
+:root[class~="js"] .panel[data-menu-open] .sheet {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.scrim {
+  display: none;
+}
+
+:root[class~="js"] .scrim {
+  position: fixed;
+  z-index: 18;
+  inset: var(--bar-block) 0 0;
+  display: block;
+  background: color-mix(in srgb, var(--sys-surface) 70%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[class~="js"] .scrim[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    transition:
+      opacity 220ms ease-out,
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scrim {
+    transition: opacity 220ms ease-out;
+  }
+}
+
+@media (width >= 64em) and (height >= 40em) {
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .panel {
+    position: fixed;
+    z-index: 10;
+    inset: 0 auto 0 0;
+    inline-size: var(--panel-width);
+    padding: 0;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--sys-rule);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    block-size: 100%;
+    padding: var(--space-6) 40px var(--space-4);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .bar {
+    position: static;
+    display: block;
+    block-size: auto;
+    padding: 0 var(--space-6) 0 0;
+    border: 0;
+    background: none;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .name {
+    font-size: clamp(2rem, 1rem + 1.3vw, 2.625rem);
+    line-height: 1.05;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .menu-button {
+    display: none;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .foot {
+    display: block;
+    margin-block-start: auto;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .foot:empty {
+    display: none;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .sheet {
+    position: static;
+    padding: 0;
+    border-block: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .scrim {
+    display: none;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .collapse {
+    position: absolute;
+    inset: var(--space-6) var(--space-2) auto auto;
+    display: grid;
+    place-items: center;
+    inline-size: var(--target-min);
+    block-size: var(--target-min);
+    padding: 0;
+    border: 1px solid var(--sys-rule);
+    border-radius: 50%;
+    background: var(--sys-surface);
+    color: var(--sys-text);
+    cursor: pointer;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .collapse:hover {
+    border-color: var(--sys-text-muted);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .rail-name {
+    position: absolute;
+    inset: calc(var(--space-6) + var(--target-min) + var(--space-3)) var(--space-2) auto auto;
+    display: flex;
+    align-items: center;
+    block-size: var(--target-min);
+    margin: 0;
+    font-family: var(--font-heading-stack);
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :root[class~="js"][data-layout="staged"] .panel[data-collapsed] .rail-name {
+    opacity: 1;
+  }
+
+  :root[class~="js"][data-layout="staged"] .panel[data-collapsed] {
+    transform: translateX(calc(var(--rail-width) - 100%));
+  }
+
+  :root[class~="js"][data-layout="staged"] .panel[data-collapsed] .body {
+    opacity: 0;
+  }
+
+  :root[class~="js"][data-layout="staged"] .panel[data-collapsed] .collapse svg {
+    transform: rotate(180deg);
+  }
+}
+
+@media (width >= 64em) and (height >= 40em) and (prefers-reduced-motion: no-preference) {
+  :root[class~="js"][data-layout="staged"] .panel {
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :root[class~="js"][data-layout="staged"] .body {
+    transition: opacity 260ms ease-out;
+  }
+
+  :root[class~="js"][data-layout="staged"] .collapse svg {
+    transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :root[class~="js"][data-layout="staged"] .rail-name {
+    transition: opacity 260ms ease-out;
+  }
+}

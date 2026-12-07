@@ -1,0 +1,78 @@
+@page {
+  size: a4;
+  margin: 15mm 18mm;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--ref-white);
+  color: var(--ref-ink);
+  font:
+    10.5pt/1.35 Arial,
+    sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 23pt;
+}
+
+h2 {
+  border-bottom: 0.5pt solid currentcolor;
+  margin-bottom: 5pt;
+  font-size: 14pt;
+}
+
+h3 {
+  font-size: 11pt;
+}
+
+h1,
+h2,
+h3 {
+  break-after: avoid;
+}
+
+p + p {
+  margin-top: 2pt;
+}
+
+section {
+  margin-top: 10pt;
+}
+
+article {
+  break-inside: avoid;
+}
+
+article + article {
+  margin-top: 6pt;
+}
+
+ul {
+  margin: 3pt 0 0;
+  padding-left: 15pt;
+}
+
+.contact {
+  padding: 0;
+  list-style: none;
+}
+
+.unit {
+  white-space: pre-line;
+}

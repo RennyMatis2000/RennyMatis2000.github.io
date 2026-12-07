@@ -1,0 +1,127 @@
+import {
+  contactLinks,
+  education,
+  profile,
+  profileAvailability,
+  referees,
+  roles,
+  skillGroups,
+  type YearMonth,
+} from "../../content";
+
+export const resumeTitle = `${profile.name} — Résumé`;
+
+const monthFormatter = new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+
+function Month({ value }: { readonly value: YearMonth }) {
+  return <time dateTime={value}>{monthFormatter.format(new Date(`${value}-01T00:00:00Z`))}</time>;
+}
+
+function DateRange({ start, end }: { readonly start: YearMonth; readonly end?: YearMonth | "present" }) {
+  return (
+    <p>
+      <Month value={start} /> – {end && end !== "present" ? <Month value={end} /> : "Present"}
+    </p>
+  );
+}
+
+export function ResumeDocument() {
+  return (
+    <main>
+      <header>
+        <h1>{resumeTitle}</h1>
+        <p>{profile.claim}</p>
+        <p>{profileAvailability}</p>
+        <ul className="contact" role="list">
+          <li>
+            {" "}
+            <a href={contactLinks.email.href}>{profile.email}</a>{" "}
+          </li>
+          <li>
+            <a href={contactLinks.github.href}>{contactLinks.github.href}</a>
+          </li>
+          <li>
+            <a href={contactLinks.linkedin.href}>{contactLinks.linkedin.href}</a>
+          </li>
+        </ul>
+      </header>
+      <section aria-labelledby="profile">
+        <h2 id="profile">Profile</h2>
+        {profile.intro.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </section>
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        {roles.map(({ title, org, unit, start, end, bullets }) => (
+          <article key={title}>
+            <h3>{title}</h3>
+            <p>{org}</p>
+            {unit && <p className="unit">{unit}</p>}
+            <DateRange start={start} end={end} />
+            <ul>
+              {bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        {skillGroups.map(({ name, items }) => (
+          <article key={name}>
+            <h3>{name}</h3>
+            <p>{items.join(", ")}</p>
+          </article>
+        ))}
+      </section>
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        {education.map(({ degree, institution, majors, start, end, expected, showGraduation, gpa, honours }) => (
+          <article key={degree}>
+            <h3>{degree}</h3>
+            <p>{institution}</p>
+            {showGraduation ? (
+              <>
+                <p>
+                  Started <Month value={start} />
+                </p>
+                <p>
+                  Graduated <Month value={end} />
+                </p>
+              </>
+            ) : (
+              <DateRange start={start} end={end} />
+            )}
+            {expected && (
+              <p>
+                Expected graduation <Month value={expected} />
+              </p>
+            )}
+            {majors && <p>{majors.join(" and ")}</p>}
+            <p>
+              GPA {gpa.value.toFixed(3)} out of {gpa.scale.toFixed(3)}
+            </p>
+            <ul>
+              {honours.map((honour) => (
+                <li key={honour}>{honour}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section aria-labelledby="referees">
+        <h2 id="referees">Referees</h2>
+        {referees.map(({ name, role, org }) => (
+          <article key={name}>
+            <h3>{name}</h3>
+            <p>{role}</p>
+            <p>{org}</p>
+            <p>Contact details available on request</p>
+          </article>
+        ))}
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,18 @@
+.page {
+  padding: var(--space-4) var(--gutter) var(--space-8);
+}
+
+@media (width >= 64em) and (height >= 40em) {
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .page {
+    margin-inline-start: var(--panel-width);
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]):has([data-collapsed]) .page {
+    margin-inline-start: var(--rail-width);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .page:has(> [data-projects-home]) {
+    padding: 0 var(--space-4);
+  }
+}

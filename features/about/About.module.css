@@ -1,0 +1,127 @@
+.about {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: var(--prose-width);
+  overflow-wrap: anywhere;
+}
+
+.about h2 {
+  margin: 0 0 12px;
+  color: var(--sys-text-muted);
+  font-family: var(--font-text-stack);
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.about h3 {
+  margin: 0;
+  font-family: var(--font-heading-stack);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.about p {
+  margin: 4px 0 0;
+}
+
+.intro p {
+  margin-block-start: var(--space-1);
+  line-height: 1.55;
+}
+
+.intro p:first-of-type {
+  margin-block-start: 0;
+  font-size: var(--type-lead);
+  line-height: 1.45;
+}
+
+.card {
+  padding: var(--space-3);
+  border: 1px solid var(--sys-rule);
+  border-radius: var(--radius-card);
+  background: var(--sys-surface-raised);
+  box-shadow: var(--sys-shadow-raised);
+}
+
+.entries {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.organisation {
+  font-weight: 600;
+}
+
+.unit {
+  white-space: pre-line;
+}
+
+.detail {
+  color: var(--sys-text-muted);
+  font-size: var(--type-small);
+}
+
+.about .summary {
+  margin-block-start: var(--space-1);
+  line-height: 1.5;
+}
+
+.honours {
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+}
+
+.groups {
+  row-gap: var(--space-4);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  padding: 5px 14px;
+  border: 1px solid var(--sys-rule);
+  border-radius: 999px;
+  background: var(--sys-surface);
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
+@media (width >= 64em) and (height >= 40em) {
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .about {
+    max-inline-size: 72rem;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .intro {
+    max-inline-size: var(--prose-width);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .card {
+    padding: var(--space-4);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .degrees {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+}

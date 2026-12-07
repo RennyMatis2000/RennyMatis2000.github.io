@@ -1,0 +1,87 @@
+.slider {
+  display: contents;
+}
+
+.track,
+.labels,
+.line {
+  display: none;
+}
+
+:root[class~="js"] .line {
+  position: fixed;
+  z-index: 21;
+  inset: calc(var(--bar-block) - 2px) 0 auto;
+  display: block;
+  block-size: 2px;
+  background: var(--sys-text-muted);
+  pointer-events: none;
+  transform: scaleX(calc(var(--projects-position, 0) / max(1, var(--count) - 1)));
+  transform-origin: 0 50%;
+}
+
+:root[class~="js"] [data-menu-open] .line {
+  opacity: 0;
+}
+
+@media (width >= 64em) and (height >= 40em) {
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .slider {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr);
+    column-gap: var(--space-2);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .line {
+    display: none;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .track {
+    position: relative;
+    display: block;
+    justify-self: center;
+    inline-size: 1px;
+    min-block-size: 72px;
+    background: var(--sys-rule);
+    overflow-y: clip;
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .run {
+    position: absolute;
+    inset: 0 auto 9px -4px;
+    inline-size: 9px;
+    transform: translateY(
+      calc((mod(var(--projects-position, 0) + 0.5, var(--count)) - 0.5) / max(1, var(--count) - 1) * 100%)
+    );
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .dot {
+    display: block;
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: var(--sys-text);
+  }
+
+  :root[class~="js"]:is([data-layout="staged"], [data-fit-check]) .labels {
+    --roll-position: var(--projects-position, 0);
+
+    display: block;
+    align-self: center;
+  }
+}
+
+.count {
+  display: block;
+  color: var(--sys-text-muted);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  display: block;
+  margin-block-start: 2px;
+  font-family: var(--font-heading-stack);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
