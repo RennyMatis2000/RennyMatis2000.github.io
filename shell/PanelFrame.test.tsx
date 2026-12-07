@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { startFitCheck } from "./fitLayout";
 import { PanelFrame } from "./PanelFrame";
 
 beforeEach(() => {
@@ -98,4 +99,48 @@ test("on a wide screen the side panel button hides the panel and shows it again"
   expect(toggle.getAttribute("aria-expanded")).toBe("true");
   expect(header.hasAttribute("data-collapsed")).toBe(false);
   expect(body?.hasAttribute("inert")).toBe(false);
+});
+
+test("folding a panel whose folded page overflows stacks the page once, keeps the fold and does not loop", async () => {
+  renderFrame("staged");
+  const root = document.documentElement;
+  const header = screen.getByRole("banner");
+  const region = document.getElementById("site-panel");
+  if (region === null) throw new Error("Missing panel body");
+  header.style.position = "fixed";
+  document.body.appendChild(document.createElement("div")).setAttribute("data-fit-probe", "");
+  let switches = 0;
+  Object.defineProperties(region, {
+    clientWidth: { value: 100 },
+    scrollWidth: { value: 100 },
+    clientHeight: { value: 100 },
+    scrollHeight: { get: () => (header.hasAttribute("data-collapsed") && switches < 20 ? 101 : 100) },
+  });
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe = vi.fn();
+    },
+  );
+  const counter = new MutationObserver((records) => {
+    switches += records.length;
+  });
+  counter.observe(root, { attributeFilter: ["data-layout"] });
+  const listeners = vi.spyOn(window, "addEventListener");
+  startFitCheck();
+  try {
+    expect(root.dataset.layout).toBe("staged");
+    await act(async () => {
+      screen.getByRole("button", { name: "Side panel" }).click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(switches).toBe(1);
+    expect(root.dataset.layout).toBe("stacked");
+    expect(header.hasAttribute("data-collapsed")).toBe(true);
+    expect(region.hasAttribute("inert")).toBe(false);
+  } finally {
+    counter.disconnect();
+    for (const [type, listener] of listeners.mock.calls) window.removeEventListener(type, listener);
+    listeners.mockRestore();
+  }
 });

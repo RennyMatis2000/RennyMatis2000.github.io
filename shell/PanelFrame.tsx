@@ -64,6 +64,11 @@ function slidePage(before: number | undefined): void {
  * moving the page with it, and the folded rail shows `name` written down its length; the menu follows the intro, and `slider`, when given, sits at the column's foot. On a phone, or wherever the column does not fit, the name heads a bar fixed to the top
  * of the screen, and its Menu button opens and closes the menu below it over a dimmed page; a tap on the dimmed page
  * only closes the menu. Without JavaScript neither button shows and the menu sits in the page.
+ *
+ * `data-collapsed` marks the reader's choice in every layout, and the styles fold the column only in the staged one.
+ * The fit check measures the staged page with that mark, so it must never follow the layout: if it did, a fold that
+ * overflows would stack the page, the stacked page would drop the mark, the open column would fit and stage the page,
+ * and the mark would come back, round and round without end.
  */
 export function PanelFrame({
   name,
@@ -129,7 +134,7 @@ export function PanelFrame({
         ref={header}
         className={styles.panel}
         data-fit-panel=""
-        data-collapsed={hidden ? "" : undefined}
+        data-collapsed={collapsed ? "" : undefined}
         data-menu-open={sheetShown ? "" : undefined}
       >
         <div className={styles.body} id={bodyId} inert={hidden} data-fit-region="">

@@ -384,6 +384,37 @@ test.describe("too narrow for a whole card beside the panel", () => {
   });
 });
 
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test.describe(`room for the open panel but not the folded one, motion ${reducedMotion}`, () => {
+    test.use({ viewport: { width: 1900, height: 900 }, reducedMotion });
+
+    test("folding the panel stacks the page once and the page keeps responding", async ({ page }) => {
+      await ready(page);
+      const root = page.locator("html");
+      await expect(root).toHaveAttribute("data-layout", "staged");
+      await page.evaluate(() => {
+        const switches: string[] = [];
+        Object.assign(window, { switches });
+        new MutationObserver(() => switches.push(document.documentElement.dataset.layout ?? "")).observe(
+          document.documentElement,
+          { attributeFilter: ["data-layout"] },
+        );
+      });
+
+      await page.getByRole("button", { name: "Side panel" }).click();
+      const answer = await Promise.race([
+        page.evaluate(() => new Promise((resolve) => setTimeout(() => resolve("responding"), 500))),
+        new Promise((resolve) => setTimeout(() => resolve("frozen"), 4000)),
+      ]);
+      expect(answer).toBe("responding");
+      expect(await page.evaluate(() => Reflect.get(window, "switches"))).toEqual(["stacked"]);
+      await expect(page.getByRole("banner")).toHaveAttribute("data-collapsed", "");
+      await page.getByRole("button", { name: "Menu" }).click();
+      await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "true");
+    });
+  });
+}
+
 test.describe("staged touch screen", () => {
   test.use({ viewport: desktop, hasTouch: true, reducedMotion: "no-preference" });
 
