@@ -7,5 +7,4 @@ export const referees: readonly Referee[] = [
     org: "Queensland University of Technology",
   },
   { name: "Tony Huang", role: "Former Senior Property Manager", org: "The Cove" },
-  { name: "Zhongze Li", role: "Manager", org: "O&Bowl Robina" },
 ];

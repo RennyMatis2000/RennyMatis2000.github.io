@@ -549,7 +549,7 @@ describe("About content", () => {
 
 describe("public résumé content", () => {
   test("keeps every referee to a name, role and organisation", () => {
-    expect(referees).toHaveLength(3);
+    expect(referees).toHaveLength(2);
     for (const referee of referees) {
       expect(Object.keys(referee).sort()).toEqual(["name", "org", "role"]);
       expectFields(referee.name, referee, refereeRules);
