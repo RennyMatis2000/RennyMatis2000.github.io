@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+
+  --ref-white: #fff;
+  --ref-fog: #f4f6f9;
+  --ref-pebble: #cfd6e0;
+  --ref-ash: #464f5e;
+  --ref-ink: #15171c;
+  --ref-navy: #0f1b2d;
+  --ref-navy-rule: #344763;
+  --ref-night: #12161f;
+  --ref-dusk: #191e2a;
+  --ref-slate: #202632;
+  --ref-steel: #2f3644;
+  --ref-shadow-light: rgb(15 23 42 / 8%);
+  --ref-shadow-dark: rgb(0 0 0 / 30%);
+  --ref-moon: #e7e9ef;
+  --ref-mist: #c0c6d2;
+  --ref-lagoon: #8ce4d3;
+  --ref-iris: #c1b4fc;
+  --ref-sky: #95ccf5;
+  --ref-apricot: #ffbf98;
+  --ref-teal: #5fd4c4;
+  --ref-teal-deep: #0e7466;
+  --sys-surface: var(--ref-white);
+  --sys-band: var(--ref-fog);
+  --sys-surface-raised: var(--ref-white);
+  --sys-shadow-raised: 0 12px 32px var(--ref-shadow-light);
+  --sys-text: var(--ref-ink);
+  --sys-text-muted: var(--ref-ash);
+  --sys-rule: var(--ref-pebble);
+  --sys-control-border: var(--ref-ash);
+  --sys-control-border-hover: var(--ref-ink);
+  --sys-focus: var(--ref-ink);
+  --sys-accent: var(--ref-teal-deep);
+  --sys-accent-text: var(--ref-white);
+  --sys-mark-filter: invert(1);
+  --sys-chrome: var(--ref-navy);
+  --sys-chrome-text: var(--ref-moon);
+  --sys-chrome-muted: var(--ref-mist);
+  --sys-chrome-rule: var(--ref-navy-rule);
+  --sys-chrome-accent: var(--ref-teal);
+  --sys-chrome-focus: var(--ref-moon);
+  --sys-chrome-control-border: var(--ref-mist);
+  --sys-chrome-panel: var(--ref-navy);
+  --sys-chrome-panel-border: var(--ref-navy-rule);
+  --font-text-stack: var(--font-text), system-ui, sans-serif;
+  --font-claim-stack: var(--font-claim), georgia, serif;
+  --font-card-stack: var(--font-card), system-ui, sans-serif;
+  --font-card-title-stack: var(--font-card-title), georgia, serif;
+  --type-small: 0.875rem;
+  --type-body: 1rem;
+  --type-lead: 1.25rem;
+  --type-title: 2.25rem;
+  --line-body: 1.5;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --radius-card: 14px;
+  --radius-control: 4px;
+  --target-min: 44px;
+  --focus-ring: 2px;
+  --prose-width: 65ch;
+  --content-max: 75rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-stage: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-duration: 260ms;
+  --reveal-shift: var(--space-1);
+  --pin-top: 3.75rem;
+  --gutter: clamp(16px, 4.5vw, 32px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --sys-surface: var(--ref-night);
+    --sys-band: var(--ref-dusk);
+    --sys-surface-raised: var(--ref-slate);
+    --sys-shadow-raised: 0 18px 40px var(--ref-shadow-dark);
+    --sys-text: var(--ref-moon);
+    --sys-text-muted: var(--ref-mist);
+    --sys-rule: var(--ref-steel);
+    --sys-control-border: var(--ref-mist);
+    --sys-control-border-hover: var(--ref-moon);
+    --sys-focus: var(--ref-moon);
+    --sys-accent: var(--ref-teal);
+    --sys-accent-text: var(--ref-night);
+    --sys-mark-filter: none;
+    --sys-chrome-panel: var(--ref-slate);
+    --sys-chrome-panel-border: var(--ref-ash);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sys-surface: var(--ref-night);
+  --sys-band: var(--ref-dusk);
+  --sys-surface-raised: var(--ref-slate);
+  --sys-shadow-raised: 0 18px 40px var(--ref-shadow-dark);
+  --sys-text: var(--ref-moon);
+  --sys-text-muted: var(--ref-mist);
+  --sys-rule: var(--ref-steel);
+  --sys-control-border: var(--ref-mist);
+  --sys-control-border-hover: var(--ref-moon);
+  --sys-focus: var(--ref-moon);
+  --sys-accent: var(--ref-teal);
+  --sys-accent-text: var(--ref-night);
+  --sys-mark-filter: none;
+  --sys-chrome-panel: var(--ref-slate);
+  --sys-chrome-panel-border: var(--ref-ash);
+}

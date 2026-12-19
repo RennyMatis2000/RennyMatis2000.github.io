@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "node10",
+    "ignoreDeprecations": "6.0",
+    "verbatimModuleSyntax": false,
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "incremental": false,
+    "rootDir": ".",
+    "outDir": ".cache/resume"
+  },
+  "include": ["scripts/build-resume.ts"]
+}

@@ -1,0 +1,98 @@
+.rail {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.rail-node {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline-start: 11px;
+  display: block;
+  inline-size: 10px;
+  block-size: 10px;
+  color: var(--sys-text);
+}
+
+.rail-conn {
+  position: absolute;
+  inset-block: 38px -16px;
+  inset-inline-start: 10px;
+  inline-size: 12px;
+  color: var(--sys-text-muted);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.rail-conn-stem {
+  position: absolute;
+  inset-block: 0 2px;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  background: currentcolor;
+  transform: translateX(-50%);
+}
+
+.rail-conn-head {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  display: block;
+  inline-size: 8px;
+  block-size: 6px;
+  transform: translateX(-50%);
+}
+
+.gate-diagram {
+  margin-block-start: 12px;
+}
+
+.gate-flow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.gate-tok {
+  color: var(--sys-text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.gate-validate {
+  padding-block-end: 2px;
+  border-block-end: 1.5px solid var(--sys-accent);
+  font-weight: 600;
+}
+
+.gate-arr {
+  flex-shrink: 0;
+  inline-size: 16px;
+  block-size: 10px;
+  color: var(--sys-text-muted);
+}
+
+.gate-retry-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  margin-block-start: 2px;
+}
+
+.gate-retry-svg {
+  display: block;
+  inline-size: 112px;
+  block-size: 16px;
+  color: var(--sys-text-muted);
+}
+
+.gate-retry-label {
+  color: var(--sys-text-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
