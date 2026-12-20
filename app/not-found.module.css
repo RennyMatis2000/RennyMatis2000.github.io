@@ -1,0 +1,10 @@
+.page {
+  padding: var(--space-6) var(--gutter) var(--space-8);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  font-weight: 600;
+}

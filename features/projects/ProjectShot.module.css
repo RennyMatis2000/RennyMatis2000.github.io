@@ -1,0 +1,18 @@
+.shot {
+  inline-size: 100%;
+}
+
+.media {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: 0;
+  outline: 1px solid var(--sys-rule);
+}
+
+@media (forced-colors: active) {
+  .media {
+    outline-color: canvastext;
+  }
+}

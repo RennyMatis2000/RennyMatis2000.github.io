@@ -1,0 +1,206 @@
+.section {
+  overflow-x: clip;
+  padding: var(--space-8) var(--gutter);
+  background: var(--sys-surface);
+}
+
+.section:nth-of-type(even) {
+  background: var(--sys-band);
+}
+
+.inner {
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+}
+
+.opening {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+  text-align: center;
+  justify-items: center;
+}
+
+.label {
+  margin: 0;
+  color: var(--sys-accent);
+  font-size: var(--type-small);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.heading {
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0;
+  color: var(--sys-text);
+  font-size: clamp(2.625rem, 6vw, 5.75rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.heading em {
+  color: var(--sys-accent);
+  font-style: normal;
+}
+
+h2.heading[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.lead {
+  max-inline-size: 48ch;
+  margin: 0;
+  color: var(--sys-text-muted);
+  font-size: clamp(1rem, 1rem + 0.35vw, 1.375rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.skills {
+  padding-block-end: max(12svh, var(--space-8));
+}
+
+.contact > .inner {
+  display: grid;
+  align-content: center;
+  min-block-size: calc(85svh - 2 * var(--space-8));
+  gap: var(--space-4);
+}
+
+.contact .opening {
+  margin-block-end: 0;
+}
+
+.intro-section {
+  padding-block: var(--space-6);
+}
+
+@media (width <= 48rem) {
+  .opening {
+    margin-block-end: var(--space-4);
+  }
+
+  .contact {
+    padding-block: var(--space-6);
+  }
+
+  .intro-section {
+    padding-block: var(--space-3) var(--space-6);
+  }
+}
+
+@media screen and (forced-colors: none) {
+  .projects {
+    padding: 0;
+  }
+
+  .projects > .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    max-inline-size: none;
+  }
+
+  .projects .opening {
+    --sys-focus: var(--sys-chrome-focus);
+    --sys-accent: var(--sys-chrome-accent);
+
+    gap: var(--space-1);
+    position: relative;
+    z-index: 2;
+    grid-area: 1 / 1;
+    place-self: end center;
+    inline-size: min(45rem, 100% - 2 * var(--gutter));
+    margin-block: clamp(14px, 6svh - 26px, 48px) clamp(8px, 2svh - 4px, 24px);
+    text-align: center;
+  }
+
+  .projects .heading {
+    margin: 0 auto;
+    color: var(--ref-white);
+    font-size: clamp(2rem, min(5.5svh, 5vw), 4rem);
+    line-height: 1.05;
+  }
+
+  .projects .lead {
+    margin-inline: auto;
+    max-inline-size: 60ch;
+    color: var(--sys-chrome-text);
+    font-size: clamp(1rem, min(2.5svh - 0.125rem, 0.75rem + 0.6vw), 1.25rem);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+}
+
+@media (width >= 75rem) {
+  .projects {
+    container: projects-page / inline-size;
+  }
+}
+
+@media screen and (width >= 75rem) and (height >= 44em) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  .intro-section {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-cover-paired] .intro-section {
+    background: transparent;
+  }
+}
+
+@media screen and (width >= 75rem) and (height >= 44em) and (forced-colors: none) {
+  @container projects-page (width >= 71rem) {
+    .projects > .inner {
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+    }
+  }
+}
+
+@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  .section[data-reveal][data-revealed] .heading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sys-accent);
+    pointer-events: none;
+    transform-origin: left;
+    animation: sweep 400ms ease-in-out both;
+  }
+
+  .section[data-reveal][data-revealed] .heading span {
+    animation: uncover 400ms steps(1) both;
+  }
+
+  @keyframes sweep {
+    0% {
+      transform: translateX(0) scaleX(0);
+    }
+
+    46%,
+    54% {
+      transform: translateX(0) scaleX(1);
+    }
+
+    100% {
+      transform: translateX(100%) scaleX(0);
+    }
+  }
+
+  @keyframes uncover {
+    0% {
+      opacity: 0;
+    }
+
+    50%,
+    100% {
+      opacity: 1;
+    }
+  }
+}

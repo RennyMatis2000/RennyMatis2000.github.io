@@ -1,0 +1,133 @@
+.footer {
+  padding: var(--space-3) var(--gutter) var(--space-2);
+  background: var(--sys-chrome);
+  color: var(--sys-chrome-text);
+}
+
+.footer :focus-visible {
+  outline: var(--focus-ring) solid var(--sys-chrome-focus);
+  outline-offset: var(--focus-ring);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-1);
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+  color: var(--sys-chrome-text);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+  color: var(--sys-chrome-muted);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--sys-chrome-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.copyright {
+  margin: 0;
+  color: var(--sys-chrome-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--sys-chrome-rule);
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: var(--target-min);
+  color: var(--sys-chrome-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact:hover {
+  color: var(--sys-chrome-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  inline-size: 18px;
+}
+
+.icon svg,
+.icon img {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
+@container (width < 30rem) {
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    inline-size: 100%;
+  }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .icon img {
+    filter: invert(1);
+  }
+}

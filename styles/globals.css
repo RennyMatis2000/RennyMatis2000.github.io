@@ -1,0 +1,116 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--sys-surface);
+  color: var(--sys-text);
+  font-family: var(--font-text-stack);
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  overflow-wrap: anywhere;
+}
+
+main,
+section {
+  scroll-margin-block-start: var(--pin-top);
+}
+
+/* Gotcha(webkit): a reveal that arrives while the page is still gliding is dropped, so only in-page jump links glide. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(a[href*="#"]:is(:hover, :focus)) {
+    scroll-behavior: smooth;
+  }
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring) solid var(--sys-focus);
+  outline-offset: var(--focus-ring);
+}
+
+[data-theme-label="light"] {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-theme-label="dark"] {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) [data-theme-label="light"] {
+    display: inline-flex;
+  }
+}
+
+:root[data-theme="dark"] [data-theme-label="dark"] {
+  display: none;
+}
+
+:root[data-theme="dark"] [data-theme-label="light"] {
+  display: inline-flex;
+}
+
+[data-theme-label][hidden] {
+  display: none;
+}
+
+[data-link-arrow] {
+  display: inline-block;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: -0.125em;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-link-arrow] {
+    transition-duration: 160ms;
+    transition-property: transform;
+    transition-timing-function: ease-out;
+  }
+
+  a:hover > [data-link-arrow="out"] {
+    transform: translate(2px, -2px);
+  }
+
+  a:hover > [data-link-arrow="forward"] {
+    transform: translateX(2px);
+  }
+
+  a:hover > [data-link-arrow="back"] {
+    transform: translateX(-2px);
+  }
+
+  a:hover > [data-link-arrow="down"] {
+    transform: translateY(2px);
+  }
+}
+
+:where(main, footer) :is(a, button, select, summary) {
+  scroll-margin-block: calc(var(--pin-top) + 8px) 8px;
+}

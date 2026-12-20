@@ -1,0 +1,305 @@
+.chapter {
+  --tint: var(--ref-lagoon);
+
+  font-family: var(--font-card-stack);
+  scroll-margin-block-start: var(--pin-top);
+}
+
+li:nth-child(4n + 2) > .chapter {
+  --tint: var(--ref-iris);
+}
+
+li:nth-child(4n + 3) > .chapter {
+  --tint: var(--ref-sky);
+}
+
+li:nth-child(4n) > .chapter {
+  --tint: var(--ref-apricot);
+}
+
+li:nth-child(n + 2) > .chapter {
+  border-block-start: 1px solid var(--sys-rule);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 44rem;
+  margin: auto;
+  padding-block: clamp(3rem, 10svh, 8rem);
+  align-content: center;
+  gap: var(--space-3);
+  min-block-size: calc(100svh - var(--pin-top));
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--sys-accent);
+  font-weight: 600;
+  font-size: var(--type-small);
+  margin: 0 0 1.25rem;
+}
+
+.role span {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.role span::after {
+  content: "";
+  inline-size: 2.5rem;
+  block-size: 1px;
+  background: currentcolor;
+}
+
+.head h3 {
+  margin: 0;
+  font-family: var(--font-card-title-stack);
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.question {
+  margin: 0.8rem 0 0;
+  max-inline-size: 36ch;
+  color: var(--sys-text-muted);
+  font-size: clamp(1.125rem, 1.55vw, 1.375rem);
+  text-wrap: pretty;
+  line-height: 1.45;
+}
+
+.tile {
+  display: grid;
+  align-content: center;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  padding: 8% 6% 6%;
+  margin: 0;
+  border-radius: clamp(1rem, 2vw, 2rem);
+  color: var(--ref-navy);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ref-white) 55%, transparent), transparent 70%),
+    var(--tint);
+}
+
+.tile img {
+  border-radius: 0.5rem;
+  outline: 1px solid var(--ref-shadow-light);
+  box-shadow: 0 1rem 2rem -0.5rem rgb(15 27 45 / 24%);
+}
+
+.tile figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  line-height: 1.35;
+  font-size: clamp(0.9375rem, 1.3vw, 1.1875rem);
+}
+
+.tile figcaption span {
+  flex: 1 1 11rem;
+  max-inline-size: 32ch;
+}
+
+.tile strong {
+  font-family: var(--font-text-stack);
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem 0 0;
+  border-block-start: 1px solid var(--sys-rule);
+}
+
+.steps li {
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+  font-size: var(--type-small);
+  line-height: 1.45;
+  color: var(--sys-text-muted);
+}
+
+.steps strong {
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--sys-text);
+  margin-block-end: 0.125rem;
+}
+
+.number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--sys-accent);
+  background: color-mix(in srgb, var(--sys-accent) 9%, transparent);
+  inline-size: 2.625rem;
+  aspect-ratio: 1;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1.25rem;
+}
+
+.chapter .actions > * {
+  min-block-size: 3.25rem;
+  margin: 0;
+  scroll-margin-block: calc(var(--pin-top) + 1rem) 6rem;
+}
+
+.chapter .actions > :where([data-action="details"], [data-action="repository"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chapter .actions > [data-action="details"] {
+  background: var(--sys-accent);
+  color: var(--sys-accent-text);
+  border-radius: 2rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.actions > a:where([data-action="details"], [data-action="repository"]):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.actions > a[data-action="repository"]::after {
+  display: none;
+}
+
+.actions > [data-action="demonstration"] {
+  min-inline-size: var(--target-min);
+  max-inline-size: 100%;
+  padding-inline: 1.25rem;
+  border-radius: 2rem;
+}
+
+@container projects-list (width >= 56rem) {
+  .panel {
+    max-inline-size: none;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    padding-block: 4.5rem;
+  }
+
+  .tile {
+    grid-area: 1 / 2 / 4;
+    align-self: center;
+  }
+
+  li:nth-child(even) > .chapter .panel {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  li:nth-child(even) > .chapter .tile {
+    grid-column: 1;
+  }
+
+  .head {
+    align-self: end;
+  }
+
+  .steps {
+    align-self: center;
+  }
+
+  .actions {
+    align-self: start;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .chapter[data-pinned] {
+    block-size: calc(200svh - var(--pin-top));
+  }
+
+  [data-pinned] .panel {
+    position: sticky;
+    inset-block-start: var(--pin-top);
+    padding-block: 2rem 5rem;
+  }
+
+  [data-pinned] .steps {
+    position: relative;
+  }
+
+  [data-pinned] .steps::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    block-size: 2px;
+    background: var(--sys-accent);
+    transform-origin: left;
+    transform: scaleX(var(--step, 0));
+    transition: transform 250ms ease-out;
+  }
+
+  [data-pinned] .steps li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 100ms ease-out,
+      transform 250ms ease-out;
+  }
+
+  [data-pinned] .steps [aria-current] {
+    opacity: 1;
+    transform: none;
+    transition-delay: 80ms, 0ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    .tile {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(3rem);
+        opacity: 0.35;
+      }
+
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .chapter .actions > :where([data-action="details"], [data-action="repository"]) {
+    border: 1px solid ButtonText;
+    padding-inline: 0.5rem;
+  }
+}

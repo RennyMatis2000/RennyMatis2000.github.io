@@ -1,0 +1,87 @@
+.dock {
+  --sys-focus: var(--sys-chrome-focus);
+
+  position: fixed;
+  z-index: 10;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline-end: var(--gutter);
+  display: none;
+  gap: 0.25rem;
+  border: 1px solid var(--sys-chrome-rule);
+  border-radius: 3rem;
+  padding: 0.25rem;
+  color: var(--sys-chrome-text);
+  background: var(--sys-chrome);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
+}
+
+@media screen and (height >= 32rem) and (forced-colors: none) {
+  .dock[data-available] {
+    display: flex;
+    visibility: hidden;
+  }
+
+  .dock[data-available][data-visible],
+  .dock:has(:focus-visible) {
+    visibility: visible;
+  }
+
+  main:has(:focus-visible:not(.link, h1, h2, h3)) .dock:not(:focus-within) {
+    visibility: hidden;
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-block-size: var(--target-min);
+  padding: 0.5rem 0.875rem;
+  border-radius: 3rem;
+  text-decoration: none;
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+.link:first-child {
+  background: var(--sys-chrome-accent);
+  color: var(--sys-chrome);
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (width < 48rem) {
+  .dock {
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: fit-content;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dock[data-visible] {
+    animation: enter 220ms var(--ease-out);
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
