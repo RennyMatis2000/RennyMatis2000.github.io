@@ -158,8 +158,8 @@ test.describe("fonts and typography", () => {
     expect(preloadedBytes, "preloaded font byte budget").toBeLessThanOrEqual(preloadedFontBudgetBytes);
 
     const computed = await page.evaluate(() => {
-      const pick = (selector: string) => {
-        const element = document.querySelector(selector);
+      const pick = (selector: string | Element) => {
+        const element = typeof selector === "string" ? document.querySelector(selector) : selector;
         if (element === null) throw new Error(`Missing element ${selector}`);
         const style = getComputedStyle(element);
         return {
@@ -177,7 +177,7 @@ test.describe("fonts and typography", () => {
         barName: pick("header a"),
         introH1: pick("#intro h1"),
         introClaim: pick("#intro p"),
-        rowNote: pick("#projects [data-project-row] [data-note-for]"),
+        rowNotes: Array.from(document.querySelectorAll("#projects [data-project-row] [data-note-for]"), pick),
         coverFigure: pick("#intro [data-cover-figures] li"),
         sectionH2: pick("#projects h2"),
         contactPrompt: pick("#contact [data-contact-buttons]"),
@@ -211,14 +211,17 @@ test.describe("fonts and typography", () => {
     expect(computed.introClaim.size).toBeGreaterThanOrEqual(32);
     expect(computed.introClaim.size).toBeLessThanOrEqual(36);
 
-    expect(computed.rowNote.family).toBe(computed.body.family);
+    expect(computed.rowNotes).toHaveLength(projects.filter(({ repo }) => repo.visibility === "private").length);
+    for (const note of computed.rowNotes) {
+      expect(note.family).toBe(computed.body.family);
+      expect(note.textTransform).toBe("none");
+      expect(["normal", "0px"]).toContain(note.letterSpacing);
+    }
     expect(computed.coverFigure.family).toBe(computed.body.family);
     const rowFamilies = await page
       .locator("[data-project-row] *, [data-cover-figures] *")
       .evaluateAll((elements) => [...new Set(elements.map((element) => getComputedStyle(element).fontFamily))]);
     expect(rowFamilies).toEqual([computed.body.family]);
-    expect(computed.rowNote.textTransform).toBe("none");
-    expect(computed.rowNote.letterSpacing === "normal" || computed.rowNote.letterSpacing === "0px").toBe(true);
 
     expect(computed.chapterTitle.family).toMatch(/Newsreader/i);
     expect(computed.chapterTitle.style).toBe("normal");

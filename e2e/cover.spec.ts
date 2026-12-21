@@ -279,7 +279,10 @@ test.describe("wide cover interactions", () => {
     await settled(page, desktop.height - bar);
     await expect(page.locator("html")).toHaveAttribute("data-cover-scene", "projects");
     await expect(page.locator("[data-slide]:not([inert])")).toHaveAttribute("data-slide", projects[1]?.slug ?? "");
-    await expect(page.locator("[data-note-for='1']")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("[data-slide]:not([inert]) > a")).toBeInViewport({ ratio: 1 });
+    const note = page.locator("[data-note-for='1']");
+    if (projects[1]?.repo.visibility === "private") await expect(note).toBeInViewport({ ratio: 1 });
+    else await expect(note).toHaveCount(0);
     await page.goBack();
     await expect(page).toHaveURL("/");
     await settled(page, 0);
