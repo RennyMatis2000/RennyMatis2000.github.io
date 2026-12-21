@@ -710,7 +710,9 @@ describe("profile", () => {
     }
     expect(`${introCredentialsCopy.degree.headline} ${introCredentialsCopy.degree.detail}`).toMatch(/\bQUT\b/);
     expect(introCredentialsCopy.stack.detail).toContain("Power BI");
-    expect(projects.map(privateRepositoryNote).filter(Boolean)).toEqual(["Breakout Bubble’s repository is private."]);
+    expect(privateRepositoryNote({ ...base, title: "Alpha", repo: { ...base.repo, visibility: "private" } })).toBe(
+      "Alpha’s repository is private.",
+    );
     expect(
       privateRepositoryNote({ ...base, title: "Alpha", repo: { ...base.repo, visibility: "public" } }),
     ).toBeUndefined();

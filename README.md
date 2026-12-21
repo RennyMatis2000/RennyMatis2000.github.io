@@ -142,7 +142,6 @@ Write the public contribution summary in `ownership`. Keep `purpose` and `built`
 - Project pinning requires JavaScript, normal motion, standard colours and at least 64 by 44 root ems of space. Enlarging text or using a short window can switch panels to a longer, static layout. Browsers without CSS view timelines show the screenshot in place.
 - Returning focus to the browser window can scroll back to a previously keyboard-focused link in Projects.
 - On a first visit over a slow connection, some text can show in a system font for that visit (in tests at 60 ms and 9 Mb/s on a phone-sized screen, the name and footer showed in Arial on some loads). Later visits use the cached fonts.
-- The Breakout Bubble repository is private: its chapter and detail page show "Private repository" with no link and its numbers have no source links.
 - In the Projects row, screen readers, the Tab key and find-in-page reach only the current card. The side cards are visible but inert, so these visitors move through projects with Previous and Next or read the chapters below.
 - The cover picture is served as WebP only. AVIF at matching quality measured within 5% of the WebP sizes (384 against 402 KB at 2720 px wide), too little to justify a second format.
 - The standalone HTML file carries the cover at 1920 px wide and the 800 px band crop only, so very large or high-density screens see a softer picture there than on the hosted site.

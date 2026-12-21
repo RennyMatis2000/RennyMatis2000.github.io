@@ -122,7 +122,9 @@ for (const viewport of viewports) {
 
 test("built HTML, RSC payloads, project detail exports, and client JS chunks contain no private project URLs", async () => {
   const privateProjects = projects.filter((project) => project.repo.visibility === "private");
-  expect(privateProjects.length).toBeGreaterThan(0);
+  const bubble = projects.find((project) => project.slug === "breakout-bubble");
+  expect(bubble?.repo.visibility).toBe("public");
+  expect(bubble?.repo.url).toBe("https://github.com/RennyMatis2000/Breakout-Bubble-public");
 
   const secretUrls = privateProjects.flatMap((project) => [
     project.repo.url,
@@ -146,6 +148,7 @@ test("built HTML, RSC payloads, project detail exports, and client JS chunks con
 
   for (const file of targets) {
     const contents = await readFile(file, "utf8");
+    expect(contents.match(/github\.com\/RennyMatis2000\/Breakout-Bubble(?!-public\b)/iu)?.[0], file).toBeUndefined();
     for (const secret of secretUrls) {
       expect(contents, `${file} leaked private URL ${secret}`).not.toContain(secret);
     }

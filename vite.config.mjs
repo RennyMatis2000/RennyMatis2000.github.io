@@ -11,10 +11,6 @@ const portable = {
   transform(src, id) {
     if (!id.startsWith(prefix) || id.includes("/node_modules/") || !/\.tsx?$/.test(id)) return;
     if (id.endsWith("/content/projects.ts")) {
-      src = src.replace(
-        /url\(\s*"https:\/\/github\.com\/RennyMatis2000\/Breakout-Bubble[^"]*"\s*,?\s*\)/g,
-        "undefined",
-      );
       src = src.replace('src.replace("/projects/", "/projects/compact/")', "window.__smaller[src] || src");
     }
     if (id.includes("/features/")) {

@@ -197,14 +197,14 @@ export const projects: readonly [Project, ...Project[]] = [
         value: 16,
         label: "pull requests for the review engine",
         source: url(
-          "https://github.com/RennyMatis2000/Breakout-Bubble/blob/24b06f160d1cea24e81b1e261667c75ed3c26b05/docs/decisions/plan.md#tracks-joins-and-capacity-5-to-17-dec",
+          "https://github.com/RennyMatis2000/Breakout-Bubble-public/blob/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/docs/decisions/plan.md#tracks-joins-and-capacity-5-to-17-dec",
         ),
       },
       {
         value: 179,
         label: "commits I authored",
         source: url(
-          "https://github.com/RennyMatis2000/Breakout-Bubble/commits/24b06f160d1cea24e81b1e261667c75ed3c26b05/?author=RennyMatis2000",
+          "https://github.com/RennyMatis2000/Breakout-Bubble-public/commits/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/?author=RennyMatis2000",
         ),
       },
     ],
@@ -214,7 +214,7 @@ export const projects: readonly [Project, ...Project[]] = [
       value: 16,
       label: "engine pull requests built across Jira and Confluence",
       source: url(
-        "https://github.com/RennyMatis2000/Breakout-Bubble/blob/24b06f160d1cea24e81b1e261667c75ed3c26b05/docs/decisions/plan.md#tracks-joins-and-capacity-5-to-17-dec",
+        "https://github.com/RennyMatis2000/Breakout-Bubble-public/blob/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/docs/decisions/plan.md#tracks-joins-and-capacity-5-to-17-dec",
       ),
     },
     stack: [
@@ -227,7 +227,7 @@ export const projects: readonly [Project, ...Project[]] = [
       "TLA+",
     ],
     demoEmbedUrl: url("https://www.youtube-nocookie.com/embed/iVdESY991M0"),
-    repo: { url: url("https://github.com/RennyMatis2000/Breakout-Bubble"), visibility: "private" },
+    repo: { url: url("https://github.com/RennyMatis2000/Breakout-Bubble-public"), visibility: "public" },
   },
   {
     slug: slug("capstone"),

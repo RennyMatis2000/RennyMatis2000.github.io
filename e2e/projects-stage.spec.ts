@@ -370,9 +370,13 @@ test.describe("the project row", () => {
       expect(sideOpacity).toBeCloseTo(0.62, 2);
     });
 
-    test("the private repository note shows only while its project is in the middle", async ({ page }) => {
+    test("only a centred private project shows a repository note", async ({ page }) => {
       await openRow(page);
       const privateIndex = projects.findIndex(({ repo }) => repo.visibility === "private");
+      if (privateIndex === -1) {
+        await expect(page.locator("[data-project-row] [data-note-for]")).toHaveCount(0);
+        return;
+      }
       const note = page.locator(`[data-project-row] [data-note-for="${privateIndex}"]`);
       await expect(note).toHaveCSS("opacity", "0");
       for (let index = 0; index < privateIndex; index += 1) {

@@ -119,13 +119,17 @@ test("the row reopens at the project it last showed", () => {
 });
 
 test("a private repository's note describes that project's card", () => {
-  render(<ProjectRow slides={slides} linkAttribute={projectLinkAttribute} />);
-  const index = projects.findIndex(({ repo }) => repo.visibility === "private");
+  const index = 1;
+  const withNote = slides.map((slide, i) => ({
+    ...slide,
+    note: i === index ? `${slide.title}’s repository is private.` : undefined,
+  }));
+  render(<ProjectRow slides={withNote} linkAttribute={projectLinkAttribute} />);
   const link = cardLink(index);
   const noteId = link.getAttribute("aria-describedby");
   expect(noteId).not.toBeNull();
   expect(document.getElementById(noteId ?? "")?.textContent).toBe(`${projects[index]?.title}’s repository is private.`);
   const notes = document.querySelectorAll("[data-note-for]");
-  expect(notes).toHaveLength(projects.filter(({ repo }) => repo.visibility === "private").length);
+  expect(notes).toHaveLength(1);
   expect(within(screen.getByRole("list", { name: "Project highlights" })).queryByText(/private/u)).toBeNull();
 });
