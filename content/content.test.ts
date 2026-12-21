@@ -836,8 +836,8 @@ describe("About content", () => {
     expect(roles.map(({ title }) => title).sort()).toEqual([
       "Human Resources Coordinator",
       "Onsite Manager",
+      "Project Manager, Full-stack Developer and AI Engineer",
       "Restaurant Team Member",
-      "Software Developer & Scrum Coordinator, QUT Industry Capstone (WIL)",
     ]);
     expect(skillGroups.map(({ name }) => name).sort()).toEqual([
       "AI and machine learning",

@@ -81,9 +81,9 @@ test.each(["data", "systems"] as const)("prioritises evidence for the %s resume"
 
 test("keeps WIL separate and compresses the restaurant job to its title, employer and dates", () => {
   render(<ResumeDocument />);
-  for (const { title, org, start, end, bullets } of roles) {
+  for (const { title, org, start, end, bullets, resumePlacement } of roles) {
     const experience = within(
-      screen.getByRole("region", { name: title.includes("(WIL)") ? "Relevant experience" : "Other employment" }),
+      screen.getByRole("region", { name: resumePlacement === "relevant" ? "Relevant experience" : "Other employment" }),
     );
     const entry = experience.getByRole("heading", { name: title }).closest("article");
     if (!entry) throw new Error(`Missing role ${title}`);

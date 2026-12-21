@@ -38,7 +38,7 @@ function Experience({ role }: { readonly role: Role }) {
         <span>{org}</span>
         <DateRange start={start} end={end} />
       </div>
-      {unit && <p>{unit}</p>}
+      {unit && <p className="unit">{unit}</p>}
       {resumePlacement !== "brief" && (
         <ul>
           {bullets.map((bullet) => (

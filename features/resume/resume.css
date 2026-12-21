@@ -89,6 +89,10 @@ ul {
   font-weight: 700;
 }
 
+.unit {
+  white-space: pre-line;
+}
+
 .headline {
   font-size: 12pt;
   font-weight: 700;
@@ -106,17 +110,21 @@ ul {
   white-space: nowrap;
 }
 
-section[aria-labelledby="projects"] {
-  break-before: page;
-}
-
 section[aria-labelledby="projects"] article + article,
 section[aria-labelledby="employment"] article + article,
 section[aria-labelledby="referees"] > p {
-  margin-top: 14pt;
+  margin-top: 8pt;
 }
 
 section[aria-labelledby="employment"],
 section[aria-labelledby="referees"] {
-  margin-top: 20pt;
+  margin-top: 12pt;
+}
+
+section[aria-labelledby="experience"] article {
+  break-inside: auto;
+}
+
+li {
+  break-inside: avoid;
 }
