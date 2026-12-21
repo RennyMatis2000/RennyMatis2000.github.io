@@ -55,6 +55,10 @@ p + p {
   margin-top: 2pt;
 }
 
+li {
+  break-inside: avoid;
+}
+
 li + li {
   margin-top: 3pt;
 }
@@ -110,6 +114,10 @@ ul {
   white-space: nowrap;
 }
 
+section[aria-labelledby="experience"] article {
+  break-inside: auto;
+}
+
 section[aria-labelledby="projects"] article + article,
 section[aria-labelledby="employment"] article + article,
 section[aria-labelledby="referees"] > p {
@@ -119,12 +127,4 @@ section[aria-labelledby="referees"] > p {
 section[aria-labelledby="employment"],
 section[aria-labelledby="referees"] {
   margin-top: 12pt;
-}
-
-section[aria-labelledby="experience"] article {
-  break-inside: auto;
-}
-
-li {
-  break-inside: avoid;
 }
