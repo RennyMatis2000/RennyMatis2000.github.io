@@ -132,6 +132,8 @@ export type Project = {
   readonly purpose: string;
   /** The personal contribution and method in one short paragraph. */
   readonly ownership: string;
+  /** A short contribution for projects selected for the public resume. */
+  readonly resumeSummary?: string;
   /** The four stages of the project's story, in order. */
   readonly stages: readonly [Stage, Stage, Stage, Stage];
   /** Detailed contribution notes behind the concise case study. */
@@ -182,6 +184,7 @@ export type Profile = {
 export type EntrySymbol = "laptop" | "people" | "code" | "key" | "utensils" | "clipboard";
 
 export type Role = {
+  readonly resumePlacement?: "relevant" | "brief";
   /** Background's symbol for this role. */
   readonly symbol: EntrySymbol;
   readonly start: YearMonth;

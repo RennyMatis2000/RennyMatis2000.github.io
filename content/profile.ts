@@ -3,11 +3,13 @@ import { url, type Profile } from "./types";
 
 export const siteOrigin = "https://rennymatis2000.github.io";
 
+const summary =
+  "I studied Computer Science and Information Systems at QUT. For my industry capstone, I developed Python services to retrieve data from Delta tables and prepare briefings for academic advisers.";
+
 export const profile: Profile = {
   name: "Renny Matis",
-  claim: "I build AI and full-stack software that turns data, records and rules into answers people can act on.",
-  summary:
-    "Information Technology graduate from QUT in Computer Science and Information Systems. I build with Python, FastAPI, Databricks, Flask, Java and SQL, across AI engineering, data and business systems.",
+  claim: "Graduate Software Developer | Python, Java, SQL & Data Systems",
+  summary,
   citizenship: "Australian citizen",
   location: "Brisbane, Queensland or remote",
   availability: "Available immediately",
@@ -15,12 +17,35 @@ export const profile: Profile = {
   github: url(publicIdentity.github),
   linkedin: url(publicIdentity.linkedin),
   intro: [
-    "Bachelor of Information Technology graduate from QUT, majoring in Computer Science and Information Systems (graduated December 2026).",
-    "I build software with Python, FastAPI, Databricks, Flask, Java and SQL. My projects span AI engineering, automation, data and business intelligence, and business systems. My experience also includes operations and stakeholder work in property management and human resources.",
+    summary,
+    "At The Cove, I help people use REI Master. I also helped staff at G8 Education use their HR systems.",
   ],
 };
 
 export const profileAvailability = `${profile.citizenship}. ${profile.location}. ${profile.availability}.`;
+
+export const resumeProfiles = {
+  software: {
+    claim: profile.claim,
+    summary: profile.summary,
+    firstSkillGroup: "Programming",
+    projects: ["foodievent", "smartcookie", "second-earth"],
+  },
+  data: {
+    claim: "Graduate Data Analyst | SQL, Python, Power BI & Databricks",
+    summary:
+      "I studied Computer Science and Information Systems at QUT. For my capstone, I used PySpark to prepare data for a student attrition model and built dashboard filters for academic advisers.",
+    firstSkillGroup: "Data and databases",
+    projects: ["second-earth", "foodievent"],
+  },
+  systems: {
+    claim: "Graduate Systems Analyst | Business Systems & Implementation",
+    summary:
+      "I studied Information Systems and Computer Science at QUT after completing a business degree in Human Resources. I have helped staff use HR systems at G8 Education and supported users of REI Master at The Cove.",
+    firstSkillGroup: "Analysis and delivery",
+    projects: ["foodievent", "second-earth"],
+  },
+} as const;
 
 export const notFoundCopy = {
   heading: "Page not found",
@@ -52,8 +77,8 @@ export const introCredentialsCopy = {
   stack: {
     id: "skills",
     label: "Stack",
-    headline: "Python, SQL and AI",
-    detail: "FastAPI, Databricks, Power BI, Flask, Java and AI agent workflows.",
+    headline: "Python, Java and SQL",
+    detail: "I use Flask and FastAPI for web applications, and Databricks and Power BI for data analysis.",
   },
 } as const;
 

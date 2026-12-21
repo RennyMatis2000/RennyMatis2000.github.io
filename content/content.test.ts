@@ -224,6 +224,7 @@ const rules: readonly Rule[] = [
   rule("problem", isOneSentence),
   rule("purpose", isShortDescription),
   rule("ownership", isFilledText),
+  rule("resumeSummary", optionalText),
   rule("stages", isListOf(4, 4, isStage)),
   rule("built", isListOf(3, 4, isFilledText)),
   rule("facts", isListOf(2, 3, isFact)),
@@ -671,7 +672,7 @@ describe("profile", () => {
     expect(leadOf("projects")).toContain("IT graduate from QUT");
     expect(leadOf("skills")).toContain("skill");
     expect(leadOf("background")).toContain("HR, hospitality and property management");
-    expect(leadOf("contact")).toContain("AI engineering, data or full-stack development");
+    expect(leadOf("contact")).toContain("graduate software development");
     for (const section of sections) {
       if ("accent" in section) {
         expect(section.accent).toMatch(/^\S+$/u);
@@ -835,8 +836,8 @@ describe("About content", () => {
     expect(roles.map(({ title }) => title).sort()).toEqual([
       "Human Resources Coordinator",
       "Onsite Manager",
-      "Project Manager, Full-stack Developer and AI Engineer",
       "Restaurant Team Member",
+      "Software Developer & Scrum Coordinator, QUT Industry Capstone (WIL)",
     ]);
     expect(skillGroups.map(({ name }) => name).sort()).toEqual([
       "AI and machine learning",
@@ -854,6 +855,31 @@ describe("About content", () => {
 });
 
 describe("public resume content", () => {
+  test("separates SmartCookie model tests from the data access interface", () => {
+    const project = projects.find(({ slug }) => slug === "smartcookie");
+    expect(project?.outcome).toMatchObject({ value: 20, label: expect.stringContaining("getters and setters") });
+    expect(project?.facts[0]).toEqual(project?.outcome);
+    expect(project?.outcome.source).toMatch(/\/StudyGoalTest\.java$/u);
+    expect(project?.facts[1]).toMatchObject({ value: 7, source: expect.stringMatching(/\/IStudyGoalDAO\.java$/u) });
+  });
+
+  test("includes the evidenced web, data, testing and delivery tools", () => {
+    const skills = skillGroups.flatMap(({ items }) => items);
+    expect(skills).toEqual(
+      expect.arrayContaining([
+        "FastAPI",
+        "Power BI",
+        "DAX",
+        "pandas",
+        "pytest",
+        "JUnit",
+        "Git",
+        "GitHub Actions",
+        "Excel",
+      ]),
+    );
+  });
+
   test("keeps every referee to a name, role and organisation", () => {
     expect(referees).toHaveLength(2);
     for (const referee of referees) {

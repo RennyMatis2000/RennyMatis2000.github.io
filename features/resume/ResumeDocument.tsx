@@ -3,14 +3,17 @@ import {
   education,
   profile,
   profileAvailability,
+  projects,
   referees,
+  resumeProfiles,
   roles,
   siteOrigin,
   skillGroups,
+  type Role,
   type YearMonth,
 } from "../../content";
 
-export const resumeTitle = `${profile.name} — Resume`;
+export const resumeTitle = `${profile.name} - Resume`;
 
 const monthFormatter = new Intl.DateTimeFormat("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -20,18 +23,45 @@ function Month({ value }: { readonly value: YearMonth }) {
 
 function DateRange({ start, end }: { readonly start: YearMonth; readonly end?: YearMonth | "present" }) {
   return (
-    <p>
-      <Month value={start} /> – {end && end !== "present" ? <Month value={end} /> : "Present"}
-    </p>
+    <span className="dates">
+      <Month value={start} /> to {end && end !== "present" ? <Month value={end} /> : "Present"}
+    </span>
   );
 }
 
-export function ResumeDocument() {
+function Experience({ role }: { readonly role: Role }) {
+  const { title, org, unit, start, end, bullets, resumePlacement } = role;
+  return (
+    <article>
+      <div className="entry">
+        <h3>{title}</h3>
+        <span>{org}</span>
+        <DateRange start={start} end={end} />
+      </div>
+      {unit && <p>{unit}</p>}
+      {resumePlacement !== "brief" && (
+        <ul>
+          {bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}
+
+type ResumeProps = { readonly variant?: keyof typeof resumeProfiles };
+
+export function ResumeDocument({ variant = "software" }: ResumeProps) {
+  const focus = resumeProfiles[variant];
+  const technicalSkills = skillGroups
+    .filter(({ name }) => name !== "Professional skills")
+    .sort((a, b) => Number(b.name === focus.firstSkillGroup) - Number(a.name === focus.firstSkillGroup));
   return (
     <main>
       <header>
-        <h1>{resumeTitle}</h1>
-        <p>{profile.claim}</p>
+        <h1>{profile.name}</h1>
+        <p className="headline">{focus.claim}</p>
         <p>{profileAvailability}</p>
         <ul className="contact" role="list">
           <li>
@@ -51,33 +81,14 @@ export function ResumeDocument() {
       </header>
       <section aria-labelledby="profile">
         <h2 id="profile">Profile</h2>
-        {profile.intro.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </section>
-      <section aria-labelledby="experience">
-        <h2 id="experience">Experience</h2>
-        {roles.map(({ title, org, unit, start, end, bullets }) => (
-          <article key={title}>
-            <h3>{title}</h3>
-            <p>{org}</p>
-            {unit && <p className="unit">{unit}</p>}
-            <DateRange start={start} end={end} />
-            <ul>
-              {bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        <p>{focus.summary}</p>
       </section>
       <section aria-labelledby="skills">
-        <h2 id="skills">Skills</h2>
-        {skillGroups.map(({ name, items }) => (
-          <article key={name}>
-            <h3>{name}</h3>
-            <p>{items.join(", ")}</p>
-          </article>
+        <h2 id="skills">Technical skills</h2>
+        {technicalSkills.map(({ name, items }) => (
+          <p key={name}>
+            <strong>{name}</strong> · {items.join(", ")}
+          </p>
         ))}
       </section>
       <section aria-labelledby="education">
@@ -85,46 +96,73 @@ export function ResumeDocument() {
         {education.map(({ degree, institution, majors, start, end, expected, showGraduation, gpa, honours }) => (
           <article key={degree}>
             <h3>{degree}</h3>
-            <p>{institution}</p>
-            {showGraduation ? (
-              <>
-                <p>
-                  Started <Month value={start} />
-                </p>
-                <p>
-                  Graduated <Month value={end} />
-                </p>
-              </>
-            ) : (
-              <DateRange start={start} end={end} />
-            )}
-            {expected && (
-              <p>
-                Expected graduation <Month value={expected} />
-              </p>
-            )}
-            {majors && <p>{majors.join(" and ")}</p>}
             <p>
-              GPA {gpa.value.toFixed(3)} out of {gpa.scale.toFixed(3)}
+              {institution} ·{" "}
+              {showGraduation ? (
+                <>
+                  Started <Month value={start} /> · Graduated <Month value={end} />
+                </>
+              ) : expected ? (
+                <>
+                  Expected graduation <Month value={expected} />
+                </>
+              ) : (
+                <DateRange start={start} end={end} />
+              )}
             </p>
-            <ul>
-              {honours.map((honour) => (
-                <li key={honour}>{honour}</li>
-              ))}
-            </ul>
+            <p>
+              {majors && `${majors.join(" and ")} · `}GPA {gpa.value}/{gpa.scale}
+            </p>
+            {honours.map((honour) => (
+              <p key={honour}>{honour}</p>
+            ))}
           </article>
         ))}
+      </section>
+      <section aria-labelledby="experience">
+        <h2 id="experience">Relevant experience</h2>
+        {roles
+          .filter((role) => role.resumePlacement === "relevant")
+          .map((role) => (
+            <Experience key={role.title} role={role} />
+          ))}
+      </section>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Selected projects</h2>
+        {focus.projects.map((slug) => {
+          const project = projects.find((entry) => entry.slug === slug);
+          if (!project?.resumeSummary || project.repo.visibility !== "public") {
+            throw new Error(`Missing public resume project: ${slug}`);
+          }
+          return (
+            <article key={slug}>
+              <h3>
+                <a href={project.repo.url}>{project.title}</a>
+              </h3>
+              <p>{project.resumeSummary}</p>
+            </article>
+          );
+        })}
+      </section>
+      <section aria-labelledby="employment">
+        <h2 id="employment">Other employment</h2>
+        {roles
+          .filter((role) => role.resumePlacement !== "relevant")
+          .map((role) => (
+            <Experience key={role.title} role={role} />
+          ))}
       </section>
       <section aria-labelledby="referees">
         <h2 id="referees">Referees</h2>
         {referees.map(({ name, role, org }) => (
           <article key={name}>
             <h3>{name}</h3>
-            <p>{role}</p>
-            <p>{org}</p>
-            <p>Contact details available on request</p>
+            <p>
+              {role}, {org}
+            </p>
           </article>
         ))}
+        <p>Contact details available on request</p>
       </section>
     </main>
   );

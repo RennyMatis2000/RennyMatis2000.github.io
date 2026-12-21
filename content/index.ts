@@ -30,6 +30,7 @@ export {
   profile,
   profileAvailability,
   resumeHref,
+  resumeProfiles,
   siteOrigin,
   type ContactButton,
 } from "./profile";

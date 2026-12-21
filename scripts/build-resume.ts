@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import { createElement } from "react";
@@ -36,7 +36,11 @@ async function buildResume(): Promise<void> {
   const styles = await Promise.all(
     ["styles/tokens.css", "features/resume/resume.css"].map((path) => readFile(path, "utf8")),
   );
-  const body = renderToStaticMarkup(createElement(ResumeDocument));
+  const variant = process.argv.find((arg) => arg.startsWith("--variant="))?.slice("--variant=".length) ?? "software";
+  if (variant !== "software" && variant !== "data" && variant !== "systems") {
+    throw new Error("Choose --variant=software, --variant=data or --variant=systems");
+  }
+  const body = renderToStaticMarkup(createElement(ResumeDocument, { variant }));
   const html = assembleHtml(styles.join("\n"), body);
   if (process.argv.includes("--html")) {
     process.stdout.write(html);
@@ -46,7 +50,12 @@ async function buildResume(): Promise<void> {
   try {
     const pdf = join(scratch, "resume.pdf");
     await printPdf(html, pdf);
-    await rename(pdf, `public${resumeHref}`);
+    if (variant === "software") {
+      await rename(pdf, `public${resumeHref}`);
+    } else {
+      await mkdir("dist/resumes", { recursive: true });
+      await rename(pdf, `dist/resumes/Renny_Matis_${variant}_Resume.pdf`);
+    }
   } finally {
     await rm(scratch, { recursive: true, force: true });
   }

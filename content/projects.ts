@@ -42,6 +42,8 @@ export const projects: readonly [Project, ...Project[]] = [
   {
     slug: slug("second-earth"),
     title: "Second Earth",
+    resumeSummary:
+      "I built a three-page Power BI report to compare 6,470 planets across five NASA tables. I used DAX to rank candidates and checked 5,835 similarity scores independently with pandas and pytest. All matched within the stated tolerances.",
     category: "Power BI contest entry",
     year: 2026,
     team: { size: 1, role: "Solo analyst and developer" },
@@ -158,7 +160,7 @@ export const projects: readonly [Project, ...Project[]] = [
     sector: "Technology",
     problem: "Software teams lose time to meetings at each handover, and decisions often have no owner.",
     purpose:
-      "Breakout Bubble is our Atlassian Codegeist 2026 entry, competing in Apps for Software Teams and aiming for the Best Agents prize. It gives each person on a Jira work item an AI agent that sees only what they can see. The two agents write sealed positions, find the gaps in each other's and send each judgement call to its owner, so handovers need fewer meetings.",
+      "Breakout Bubble is our Atlassian Codegeist 2026 entry in Apps for Software Teams, where we aimed for the Best Agents prize. We wanted to see whether teams could resolve handover questions without another meeting. Each person has an agent with their Jira permissions, and the two agents review each other’s proposals before referring each decision to its owner.",
     ownership:
       "I led the two-person team and designed the handover process. I built the review engine, permission checks and decision log while my teammate built the screens.",
     stages: [
@@ -316,6 +318,8 @@ export const projects: readonly [Project, ...Project[]] = [
   {
     slug: slug("foodievent"),
     title: "FoodieVent",
+    resumeSummary:
+      "I built the SQLAlchemy data model and sign-in for our Flask event booking application. I moved ticket orders into a separate Flask blueprint and merged my teammates’ changes through pull requests.",
     category: "Team web app",
     year: 2025,
     team: { size: 4, role: "Team lead" },
@@ -403,6 +407,8 @@ export const projects: readonly [Project, ...Project[]] = [
   {
     slug: slug("smartcookie"),
     title: "SmartCookie",
+    resumeSummary:
+      "For our JavaFX study application, I built the chat screen and implemented the Java study goal model and its SQLite data access layer. I wrote 20 JUnit tests for the model’s getters and setters.",
     category: "Team desktop app",
     year: 2025,
     team: { size: 5, role: "Desktop app developer" },
@@ -419,7 +425,7 @@ export const projects: readonly [Project, ...Project[]] = [
     purpose:
       "SmartCookie reads a student's own study notes and turns them into a daily fortune, study tips, advice and quotes that fit that material, next to study goals they can track. It is a JavaFX desktop app that sends the notes to Google's Gemini model and keeps study goals in a local SQLite database.",
     ownership:
-      "I built the chat screen that connects students’ notes to Gemini, designed the SQLite storage for study goals and wrote the tests for all seven operations.",
+      "I built the chat screen that connects students’ notes to Gemini. I also implemented the Java study goal model and SQLite storage, and wrote 20 JUnit tests for the model’s getters and setters.",
     stages: [
       {
         label: "A student's notes",
@@ -437,7 +443,7 @@ export const projects: readonly [Project, ...Project[]] = [
         label: "Study tips that fit",
         meta: "SQLite over JDBC",
         detail: "Daily tips, advice and quotes beside tracked study goals",
-        step: "Gemini turns the notes into a daily fortune, study tips, advice and quotes that fit the material, while local SQLite storage tracks the student's study goals. I built the study-goal domain model, DAO interface, SQLite DAO and JUnit 5 tests.",
+        step: "Gemini uses the notes to suggest study tips, while the app stores study goals locally in SQLite. I built the Java model and the data access layer, and tested the model’s properties with JUnit 5.",
       },
       {
         label: "The student",
@@ -448,12 +454,12 @@ export const projects: readonly [Project, ...Project[]] = [
     built: [
       "I built the AI chatbot screen, where Gemini's replies draw on the study notes the student uploaded.",
       "I built the study-goal data layer, from the domain model and its interfaces to the SQLite DAO over JDBC.",
-      "I wrote the JUnit 5 unit tests that verify that data layer.",
+      "I wrote 20 JUnit 5 tests for the getters and setters on the StudyGoal model.",
     ],
     facts: [
       {
         value: 20,
-        label: "JUnit 5 unit tests on the study-goal data layer",
+        label: "JUnit 5 tests for StudyGoal getters and setters",
         source: url(
           "https://github.com/RennyMatis2000/SmartCookie/blob/e7738fa1b0971f4742b36e53caa6c944a432e841/src/test/java/StudyGoalTest.java",
         ),
@@ -469,7 +475,7 @@ export const projects: readonly [Project, ...Project[]] = [
     solved: "Students can ask questions about their notes and track study goals in the same desktop app.",
     outcome: {
       value: 20,
-      label: "JUnit 5 tests covering 7 SQLite study-goal operations",
+      label: "JUnit 5 tests for StudyGoal getters and setters",
       source: url(
         "https://github.com/RennyMatis2000/SmartCookie/blob/e7738fa1b0971f4742b36e53caa6c944a432e841/src/test/java/StudyGoalTest.java",
       ),

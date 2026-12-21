@@ -14,7 +14,7 @@
 
 ## Hosted website
 
-This repository holds a static single-page portfolio for an Information Technology graduate working in AI engineering, data and full-stack software development. It follows the visitor's light or dark theme with a toggle in the bar and phone menu, works on desktop and phone screens, and remains readable without JavaScript.
+This repository holds a static single-page portfolio for a graduate software developer in Brisbane. It follows the visitor's light or dark theme with a toggle in the bar and phone menu, works on desktop and phone screens, and remains readable without JavaScript.
 
 ## Page and sections
 
@@ -26,7 +26,7 @@ The site centers on one natively scrolling page (`/`) with five sections under a
 - **Project detail pages** (`/projects/<slug>/`) pair The problem with What it solved. Projects with a video, such as Breakout Bubble, include a **Demonstration** section with a lazy-loaded 16:9 player just before Results in numbers. What I built, the full stack and an expandable How it works walkthrough sit above the screenshot. Known limitations appears where documented. The top and bottom rows put Back to projects on the left and the repository link or private notice on the right. Each static page shares the bar, footer and themes and has its own metadata and Open Graph preview (`/og/<slug>.png`).
 - **Skills** (`/#skills`) opens with a statement followed by a short stagger of categories and tools. It pairs six illustrated category buttons with a project selector. Choosing a category shows its skills above the matching projects. Each project links to its case study and lists the tools used. Professional skills appear separately. Select the active category again or choose Show all to restore every stack. The board reserves enough space for the full project list so filtering keeps Background and Contact in place. Without JavaScript the full project list and skill groups remain readable.
 - **Background** (`/#background`) follows the move from HR, hospitality and property management into IT. Education lists the QUT and UQ degrees with GPA and commendations, and Roles lists the jobs newest first. The two sit side by side on wide screens and stack on narrow ones.
-- **Contact** (`/#contact`) invites teams hiring for AI engineering, data and full-stack work to get in touch. It includes availability, a linked email address, Copy when scripting is available, and direct Email and LinkedIn links. The floating Email and Resume shortcuts disappear as Contact enters view. The footer keeps the navigation, contact links and copyright.
+- **Contact** (`/#contact`) invites teams hiring graduate software developers to get in touch. It includes availability, a linked email address, Copy when scripting is available, and direct Email and LinkedIn links. The floating Email and Resume shortcuts disappear as Contact enters view. The footer keeps the navigation, contact links and copyright.
 
 ## Stack
 
@@ -34,7 +34,7 @@ The site centers on one natively scrolling page (`/`) with five sections under a
 - **Language:** TypeScript 6 in strict mode (`noUncheckedIndexedAccess` enabled; pure motion engine compiled without the DOM lib).
 - **Styling:** CSS Modules and CSS custom properties (`--ref-*` raw tokens and light/dark `--sys-*` roles), with `@media (forced-colors: active)` support and harmonised tactile micro-interactions gated under fine-pointer and motion preferences.
 - **Fonts** include Schibsted Grotesk for page text, headings and the Intro stories, Newsreader Italic for the Intro claim, and Newsreader upright 500 with Public Sans for projects. `next/font` downloads and self-hosts them at build time. See `CREDITS.md` for licences.
-- **Resume:** `scripts/build-resume.ts` renders the two-page resume from `content/` and prints it to PDF with Playwright's Chromium.
+- **Resume** generation uses `npm run build:resume` to print the two-page software resume for the site. Run `npm run build:resume -- --variant=data` or `npm run build:resume -- --variant=systems` to print a local copy for those roles in `dist/resumes/`. All three use the same project and employment records in `content/`.
 - **Tests:** Vitest, Testing Library and fast-check for unit and property tests; Playwright and axe-core for browser and accessibility journeys in Chromium and WebKit; Lighthouse CI for performance and accessibility budgets.
 - **Code checks:** ESLint (with import boundary rules), stylelint, Prettier, secretlint, and custom scripts checking comments, privacy, commit identity, commit history, dependencies and workflow pinning.
 - **CI and hosting:** GitHub Actions runs all checks, builds and tests on every pull request and push; Dependabot checks npm and GitHub Actions updates weekly; GitHub Pages hosts the exported site.

@@ -29,7 +29,7 @@ export const sections = [
     label: "Contact",
     title: "Let’s",
     accent: "talk.",
-    lead: "Hiring for AI engineering, data or full-stack development? I’d love to hear what your team is building.",
+    lead: "I am looking for a graduate software development role in Brisbane or with a remote team.",
   },
 ] as const satisfies readonly [Section, ...Section[]];
 

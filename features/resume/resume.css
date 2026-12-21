@@ -47,8 +47,20 @@ h3 {
   break-after: avoid;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 p + p {
   margin-top: 2pt;
+}
+
+li + li {
+  margin-top: 3pt;
+}
+
+.contact li {
+  margin: 0;
 }
 
 section {
@@ -77,6 +89,34 @@ ul {
   font-weight: 700;
 }
 
-.unit {
-  white-space: pre-line;
+.headline {
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+.entry {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8pt;
+}
+
+.dates {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+section[aria-labelledby="projects"] {
+  break-before: page;
+}
+
+section[aria-labelledby="projects"] article + article,
+section[aria-labelledby="employment"] article + article,
+section[aria-labelledby="referees"] > p {
+  margin-top: 14pt;
+}
+
+section[aria-labelledby="employment"],
+section[aria-labelledby="referees"] {
+  margin-top: 20pt;
 }
