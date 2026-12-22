@@ -34,7 +34,7 @@ The site centers on one natively scrolling page (`/`) with five sections under a
 - **Language:** TypeScript 6 in strict mode (`noUncheckedIndexedAccess` enabled; pure motion engine compiled without the DOM lib).
 - **Styling:** CSS Modules and CSS custom properties (`--ref-*` raw tokens and light/dark `--sys-*` roles), with `@media (forced-colors: active)` support and harmonised tactile micro-interactions gated under fine-pointer and motion preferences.
 - **Fonts** include Schibsted Grotesk for page text, headings and the Intro stories, Newsreader Italic for the Intro claim, and Newsreader upright 500 with Public Sans for projects. `next/font` downloads and self-hosts them at build time. See `CREDITS.md` for licences.
-- **Resume:** `scripts/build-resume.ts` renders the two-page resume from `content/` and prints it to PDF with Playwright's Chromium.
+- **Resume:** `scripts/build-resume.ts` renders the two-page resume from `content/` and prints it to PDF with Playwright's Chromium. The Selected projects section includes public repositories with a `resumeSummary` in `content/projects.ts`.
 - **Tests:** Vitest, Testing Library and fast-check for unit and property tests; Playwright and axe-core for browser and accessibility journeys in Chromium and WebKit; Lighthouse CI for performance and accessibility budgets.
 - **Code checks:** ESLint (with import boundary rules), stylelint, Prettier, secretlint, and custom scripts checking comments, privacy, commit identity, commit history, dependencies and workflow pinning.
 - **CI and hosting:** GitHub Actions runs all checks, builds and tests on every pull request and push; Dependabot checks npm and GitHub Actions updates weekly; GitHub Pages hosts the exported site.

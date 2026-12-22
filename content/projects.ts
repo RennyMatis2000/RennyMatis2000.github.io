@@ -42,6 +42,8 @@ export const projects: readonly [Project, ...Project[]] = [
   {
     slug: slug("second-earth"),
     title: "Second Earth",
+    resumeSummary:
+      "Ranked candidates for further study among 6,470 exoplanets using Power BI and DAX. Independently reproduced all 5,835 similarity scores in Python with pandas and pytest.",
     category: "Power BI contest entry",
     year: 2026,
     team: { size: 1, role: "Solo analyst and developer" },
@@ -144,6 +146,8 @@ export const projects: readonly [Project, ...Project[]] = [
   {
     slug: slug("breakout-bubble"),
     title: "Breakout Bubble",
+    resumeSummary:
+      "Led a two-person team building a Jira app for Codegeist 2026. Built the TypeScript engine that checks each agent’s permissions and records decisions in Confluence.",
     category: "Codegeist hackathon app",
     year: 2026,
     team: { size: 2, role: "Project manager and lead developer" },
@@ -197,14 +201,14 @@ export const projects: readonly [Project, ...Project[]] = [
         value: 16,
         label: "pull requests for the review engine",
         source: url(
-          "https://github.com/RennyMatis2000/Breakout-Bubble-public/blob/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/docs/decisions/plan.md#tracks-joins-and-capacity-5-to-17-dec",
+          "https://github.com/RennyMatis2000/Breakout-Bubble/blob/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/docs/decisions/plan.md#tracks-joins-and-capacity-5-to-17-dec",
         ),
       },
       {
         value: 179,
         label: "commits I authored",
         source: url(
-          "https://github.com/RennyMatis2000/Breakout-Bubble-public/commits/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/?author=RennyMatis2000",
+          "https://github.com/RennyMatis2000/Breakout-Bubble/commits/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/?author=RennyMatis2000",
         ),
       },
     ],
@@ -214,7 +218,7 @@ export const projects: readonly [Project, ...Project[]] = [
       value: 16,
       label: "engine pull requests built across Jira and Confluence",
       source: url(
-        "https://github.com/RennyMatis2000/Breakout-Bubble-public/blob/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/docs/decisions/plan.md#tracks-joins-and-capacity-5-to-17-dec",
+        "https://github.com/RennyMatis2000/Breakout-Bubble/blob/5ac9c2d30ed083bfe7f696edae5c213ce8228b38/docs/decisions/plan.md#tracks-joins-and-capacity-5-to-17-dec",
       ),
     },
     stack: [
@@ -227,7 +231,7 @@ export const projects: readonly [Project, ...Project[]] = [
       "TLA+",
     ],
     demoEmbedUrl: url("https://www.youtube-nocookie.com/embed/iVdESY991M0"),
-    repo: { url: url("https://github.com/RennyMatis2000/Breakout-Bubble-public"), visibility: "public" },
+    repo: { url: url("https://github.com/RennyMatis2000/Breakout-Bubble"), visibility: "public" },
   },
   {
     slug: slug("capstone"),
@@ -316,6 +320,8 @@ export const projects: readonly [Project, ...Project[]] = [
   {
     slug: slug("foodievent"),
     title: "FoodieVent",
+    resumeSummary:
+      "Led a four-person team building a Flask event booking app. Implemented sign-in, event search and booking history using SQLAlchemy.",
     category: "Team web app",
     year: 2025,
     team: { size: 4, role: "Team lead" },
@@ -403,6 +409,8 @@ export const projects: readonly [Project, ...Project[]] = [
   {
     slug: slug("smartcookie"),
     title: "SmartCookie",
+    resumeSummary:
+      "Built a JavaFX chat screen that uses students’ notes to generate study tips. Implemented the Java study goal model and SQLite storage, and wrote JUnit tests for the model.",
     category: "Team desktop app",
     year: 2025,
     team: { size: 5, role: "Desktop app developer" },

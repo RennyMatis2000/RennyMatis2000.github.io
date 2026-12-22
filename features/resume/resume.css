@@ -80,3 +80,37 @@ ul {
 .unit {
   white-space: pre-line;
 }
+
+.year {
+  font-size: 10.5pt;
+  font-weight: 400;
+}
+
+.project,
+.employer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.employer p {
+  margin: 0;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: 116pt 1fr;
+  gap: 6pt;
+  text-wrap: pretty;
+}
+
+.skill h3 {
+  font-size: inherit;
+}
+
+.request {
+  margin-top: 5pt;
+}
+
+.skill + .skill {
+  margin-top: 3pt;
+}

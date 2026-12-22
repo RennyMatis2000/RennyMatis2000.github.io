@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { AnnotationType, getDocument, type PDFDocumentProxy } from "pdfjs-dist/legacy/build/pdf.mjs";
-import { contactLinks, education, profile, referees, resumeHref, roles, siteOrigin } from "../content";
+import { contactLinks, education, profile, projects, referees, resumeHref, roles, siteOrigin } from "../content";
 
 const contactDestinations = [
   contactLinks.email.href,
@@ -10,8 +10,8 @@ const contactDestinations = [
 ];
 const rdfNamespace = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 
-function assertContactDestinations(links: readonly unknown[]) {
-  const missing = new Set<string>(contactDestinations);
+function assertDestinations(links: readonly unknown[], expected: readonly string[]) {
+  const missing = new Set<string>(expected);
   for (const link of links) {
     if (
       !link ||
@@ -25,7 +25,7 @@ function assertContactDestinations(links: readonly unknown[]) {
       throw new Error("Resume contains an unexpected link destination");
     }
   }
-  if (missing.size > 0) throw new Error("Resume is missing a contact destination");
+  if (missing.size > 0) throw new Error("Resume is missing a link destination");
 }
 
 async function readResume(data: Uint8Array) {
@@ -163,8 +163,10 @@ test("rejects a wrong clickable destination even when the visible contact text i
   );
   expect(wrong.text).toBe(valid.text);
   for (const text of [profile.email, profile.github, profile.linkedin]) expect(wrong.text).toContain(text);
-  expect(() => assertContactDestinations(valid.links)).not.toThrow();
-  expect(() => assertContactDestinations(wrong.links)).toThrow("Resume contains an unexpected link destination");
+  expect(() => assertDestinations(valid.links, contactDestinations)).not.toThrow();
+  expect(() => assertDestinations(wrong.links, contactDestinations)).toThrow(
+    "Resume contains an unexpected link destination",
+  );
   expect(() => expectPublicMetadata(valid.metadata)).not.toThrow();
 
   const privateInfo = await readResume(contactFixture(contactDestinations, { infoAuthor: wrongMailbox }));
@@ -200,10 +202,17 @@ test("the served resume is readable and holds only public contact details", asyn
   expect(text).not.toMatch(/expected/i);
   expect(referees).toHaveLength(2);
   for (const { name, role, org } of referees) {
-    expect(text).toContain(`${name} ${role} ${org} Contact details available on request`);
+    expect(text).toContain(`${name} ${role}, ${org}`);
   }
   expect(contactAddresses(text)).toEqual([profile.email]);
   expectNoPhoneNumber(text);
-  assertContactDestinations(links);
+  expect(text).toContain("Contact details available on request");
+  expect(text).toContain("Selected projects");
+  const selected = projects.filter(({ resumeSummary, repo }) => resumeSummary && repo.visibility === "public");
+  for (const project of selected) {
+    expect(text).toContain(project.title);
+    expect(text).toContain(project.resumeSummary);
+  }
+  assertDestinations(links, [...contactDestinations, ...selected.map(({ repo }) => repo.url)]);
   expectPublicMetadata(metadata);
 });

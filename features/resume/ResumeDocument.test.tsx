@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
-import { contactLinks, education, profile, referees, roles, siteOrigin, skillGroups } from "../../content";
+import { contactLinks, education, profile, projects, referees, roles, siteOrigin, skillGroups } from "../../content";
 import { ResumeDocument, resumeTitle } from "./index";
 
 afterEach(cleanup);
@@ -12,15 +12,15 @@ test("prints the shared profile and its four labelled contact links", () => {
   for (const line of [profile.claim, ...profile.intro]) {
     expect(screen.getByText(line)).toBeTruthy();
   }
-  const links = screen.getAllByRole("link");
+  const header = heading.closest("header");
+  if (!header) throw new Error("Missing resume header");
+  const links = within(header).getAllByRole("link");
   expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
     [profile.email, contactLinks.email.href],
     [siteOrigin, `${siteOrigin}/`],
     [profile.github, contactLinks.github.href],
     [profile.linkedin, contactLinks.linkedin.href],
   ]);
-  const header = heading.closest("header");
-  if (!header) throw new Error("Missing resume header");
   expect(
     within(header)
       .getAllByRole("listitem")
@@ -31,6 +31,23 @@ test("prints the shared profile and its four labelled contact links", () => {
     `GitHub: ${profile.github}`,
     `LinkedIn: ${profile.linkedin}`,
   ]);
+});
+
+test("links the selected projects to public repositories and prints each contribution", () => {
+  render(<ResumeDocument />);
+  const section = within(screen.getByRole("region", { name: "Selected projects" }));
+  expect(section.getAllByRole("link").map((link) => link.textContent)).toEqual([
+    "Second Earth",
+    "Breakout Bubble",
+    "FoodieVent",
+    "SmartCookie",
+  ]);
+  for (const project of projects.filter(({ resumeSummary }) => resumeSummary)) {
+    expect(project.repo.visibility).toBe("public");
+    const link = section.getByRole("link", { name: project.title });
+    expect(link.getAttribute("href")).toBe(project.repo.url);
+    expect(link.closest("article")?.textContent).toContain(project.resumeSummary);
+  }
 });
 
 test("prints every role, skill group, degree and referee from content", () => {
@@ -74,9 +91,13 @@ test("prints every role, skill group, degree and referee from content", () => {
     if (!entry) throw new Error(`Missing degree ${degree}`);
     expect(within(entry).getByText(institution)).toBeTruthy();
     expect([...entry.querySelectorAll("time")].map((time) => time.dateTime)).toEqual([start, end ?? expected]);
-    expect(within(entry).getByText(`GPA ${gpa.value.toFixed(3)} out of ${gpa.scale.toFixed(3)}`)).toBeTruthy();
+    expect(entry.textContent).toContain(`GPA ${gpa.value.toFixed(3)} out of ${gpa.scale.toFixed(3)}`);
     if (showGraduation) {
-      expect(within(entry).getByText("Graduated").querySelector("time")?.dateTime).toBe(end);
+      expect(
+        within(entry)
+          .getByText(/Graduated/)
+          .querySelectorAll("time")[1]?.dateTime,
+      ).toBe(end);
       expect(entry.textContent).not.toMatch(/expected|present/i);
     }
     expect(
@@ -94,5 +115,6 @@ test("prints every role, skill group, degree and referee from content", () => {
         .getAllByRole("paragraph")
         .map((paragraph) => paragraph.textContent),
     ]),
-  ).toEqual(referees.map(({ name, role, org }) => [name, role, org, "Contact details available on request"]));
+  ).toEqual(referees.map(({ name, role, org }) => [name, `${role}, ${org}`]));
+  expect(references.getByText("Contact details available on request")).toBeTruthy();
 });

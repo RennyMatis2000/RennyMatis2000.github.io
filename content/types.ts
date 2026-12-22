@@ -132,6 +132,8 @@ export type Project = {
   readonly purpose: string;
   /** The personal contribution and method in one short paragraph. */
   readonly ownership: string;
+  /** Short contribution summary for projects featured in the downloadable resume. */
+  readonly resumeSummary?: string;
   /** The four stages of the project's story, in order. */
   readonly stages: readonly [Stage, Stage, Stage, Stage];
   /** Detailed contribution notes behind the concise case study. */

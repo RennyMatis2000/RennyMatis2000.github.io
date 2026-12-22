@@ -3,6 +3,7 @@ import {
   education,
   profile,
   profileAvailability,
+  projects,
   referees,
   roles,
   siteOrigin,
@@ -55,14 +56,29 @@ export function ResumeDocument() {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </section>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Selected projects</h2>
+        {projects
+          .filter(({ repo, resumeSummary }) => repo.visibility === "public" && resumeSummary)
+          .map(({ slug, title, repo, resumeSummary, year }) => (
+            <article key={slug}>
+              <h3 className="project">
+                <a href={repo.url}>{title}</a> <span className="year">{year}</span>
+              </h3>
+              <p>{resumeSummary}</p>
+            </article>
+          ))}
+      </section>
       <section aria-labelledby="experience">
         <h2 id="experience">Experience</h2>
         {roles.map(({ title, org, unit, start, end, bullets }) => (
           <article key={title}>
             <h3>{title}</h3>
-            <p>{org}</p>
+            <div className="employer">
+              <p>{org}</p>
+              <DateRange start={start} end={end} />
+            </div>
             {unit && <p className="unit">{unit}</p>}
-            <DateRange start={start} end={end} />
             <ul>
               {bullets.map((bullet) => (
                 <li key={bullet}>{bullet}</li>
@@ -74,7 +90,7 @@ export function ResumeDocument() {
       <section aria-labelledby="skills">
         <h2 id="skills">Skills</h2>
         {skillGroups.map(({ name, items }) => (
-          <article key={name}>
+          <article key={name} className="skill">
             <h3>{name}</h3>
             <p>{items.join(", ")}</p>
           </article>
@@ -87,14 +103,9 @@ export function ResumeDocument() {
             <h3>{degree}</h3>
             <p>{institution}</p>
             {showGraduation ? (
-              <>
-                <p>
-                  Started <Month value={start} />
-                </p>
-                <p>
-                  Graduated <Month value={end} />
-                </p>
-              </>
+              <p>
+                Started <Month value={start} /> · Graduated <Month value={end} />
+              </p>
             ) : (
               <DateRange start={start} end={end} />
             )}
@@ -103,8 +114,8 @@ export function ResumeDocument() {
                 Expected graduation <Month value={expected} />
               </p>
             )}
-            {majors && <p>{majors.join(" and ")}</p>}
             <p>
+              {majors && `${majors.join(" and ")} · `}
               GPA {gpa.value.toFixed(3)} out of {gpa.scale.toFixed(3)}
             </p>
             <ul>
@@ -120,11 +131,12 @@ export function ResumeDocument() {
         {referees.map(({ name, role, org }) => (
           <article key={name}>
             <h3>{name}</h3>
-            <p>{role}</p>
-            <p>{org}</p>
-            <p>Contact details available on request</p>
+            <p>
+              {role}, {org}
+            </p>
           </article>
         ))}
+        <p className="request">Contact details available on request</p>
       </section>
     </main>
   );

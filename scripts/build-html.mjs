@@ -59,7 +59,8 @@ const html =
   ';window.__smaller={};for (const [name,data] of Object.entries(__files)){if(name.startsWith("/projects/compact/"))__smaller[__files[name.replace("/compact/","/")]]=data;if(name.endsWith(".pdf"))__files[name]=URL.createObjectURL(new Blob([Uint8Array.from(atob(data.split(",")[1]),v=>v.charCodeAt(0))],{type:"application/pdf"}))}</script><script>' +
   js +
   "</script></body></html>";
-if (/github\.com\/RennyMatis2000\/Breakout-Bubble(?!-public\b)/i.test(html)) throw Error("private source in output");
+if (/github\.com\/RennyMatis2000\/Breakout-Bubble-(?:dev|public)\b/i.test(html))
+  throw Error("private source in output");
 mkdirSync(join(root, "dist"), { recursive: true });
 writeFileSync(target, html);
 process.stdout.write(`Built ${target} (${Buffer.byteLength(html)} bytes)\n`);
