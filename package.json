@@ -46,7 +46,7 @@
     "eslint-plugin-boundaries": "7.4.5",
     "eslint-plugin-eslint-comments": "3.2.0",
     "fast-check": "4.11.0",
-    "jsdom": "31.0.1",
+    "jsdom": "31.3.0",
     "pdfjs-dist": "6.5.438",
     "prettier": "3.10.1",
     "secretlint": "14.1.0",
