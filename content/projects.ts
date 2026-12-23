@@ -427,7 +427,7 @@ export const projects: readonly [Project, ...Project[]] = [
     purpose:
       "SmartCookie reads a student's own study notes and turns them into a daily fortune, study tips, advice and quotes that fit that material, next to study goals they can track. It is a JavaFX desktop app that sends the notes to Google's Gemini model and keeps study goals in a local SQLite database.",
     ownership:
-      "I built the chat screen that connects students’ notes to Gemini, designed the SQLite storage for study goals and wrote the tests for all seven operations.",
+      "I built the chat screen that connects students’ notes to Gemini, designed the SQLite storage for study goals and wrote 20 unit tests for the study goal model.",
     stages: [
       {
         label: "A student's notes",
@@ -445,7 +445,7 @@ export const projects: readonly [Project, ...Project[]] = [
         label: "Study tips that fit",
         meta: "SQLite over JDBC",
         detail: "Daily tips, advice and quotes beside tracked study goals",
-        step: "Gemini turns the notes into a daily fortune, study tips, advice and quotes that fit the material, while local SQLite storage tracks the student's study goals. I built the study-goal domain model, DAO interface, SQLite DAO and JUnit 5 tests.",
+        step: "Gemini turns the notes into a daily fortune, study tips, advice and quotes that fit the material, while local SQLite storage tracks the student's study goals. I built the study-goal domain model and its JUnit 5 tests, the DAO interface and the SQLite DAO.",
       },
       {
         label: "The student",
@@ -456,12 +456,12 @@ export const projects: readonly [Project, ...Project[]] = [
     built: [
       "I built the AI chatbot screen, where Gemini's replies draw on the study notes the student uploaded.",
       "I built the study-goal data layer, from the domain model and its interfaces to the SQLite DAO over JDBC.",
-      "I wrote the JUnit 5 unit tests that verify that data layer.",
+      "I wrote 20 JUnit 5 unit tests for the study-goal domain model.",
     ],
     facts: [
       {
         value: 20,
-        label: "JUnit 5 unit tests on the study-goal data layer",
+        label: "JUnit 5 unit tests on the study-goal domain model",
         source: url(
           "https://github.com/RennyMatis2000/SmartCookie/blob/e7738fa1b0971f4742b36e53caa6c944a432e841/src/test/java/StudyGoalTest.java",
         ),
@@ -477,7 +477,7 @@ export const projects: readonly [Project, ...Project[]] = [
     solved: "Students can ask questions about their notes and track study goals in the same desktop app.",
     outcome: {
       value: 20,
-      label: "JUnit 5 tests covering 7 SQLite study-goal operations",
+      label: "JUnit 5 tests covering the study-goal domain model",
       source: url(
         "https://github.com/RennyMatis2000/SmartCookie/blob/e7738fa1b0971f4742b36e53caa6c944a432e841/src/test/java/StudyGoalTest.java",
       ),
